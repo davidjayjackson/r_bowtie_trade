@@ -1,0 +1,51 @@
+---
+title: "BowTie Cross Overs: Stock Trading System."
+format: html
+editor: visual
+---
+
+# Disclaimer
+# 
+# ***************************************************************
+# THIS VIDEO IS FOR EDUCATIONAL PURPOSES ONLY. IT IS NOT FINANCIAL, # INVESTMENT, OR TRADING ADVICE.
+# ***************************************************************
+
+## Load Libraries
+
+```{r,message=FALSE}
+library(tidyquant)
+library(pracma)
+library(plotly)
+```
+
+## Grab Data
+
+```{r}
+rm(list=ls())
+stock <- tq_get("F", from="2000-01-01")
+summary(stock$date)
+```
+## Calc 10,20 and 30 MA
+
+```{r}
+stock$SMA10 <- movavg(stock$close,10,"s")
+stock$EMA20 <- movavg(stock$close,20,"e")
+stock$EMA30 <- movavg(stock$close,30,"e")
+stock |> select(SMA10,EMA20,EMA30)
+```
+# Plot Results
+```{r}
+plot1 <- ggplot(stock) + geom_line(aes(x=date,y=close,colour="Close")) +
+          geom_line(aes(x=date,y=SMA10,colour="SMA10")) +
+          geom_line(aes(x=date,y=EMA20,colour="EMA20")) +
+          geom_line(aes(x=date,y=EMA30,colour="EMA30"))
+ggplotly(plot1)
+```
+
+```{r}
+plot2 <- ggplot(stock) + 
+          geom_line(aes(x=date,y=SMA10,colour="SMA10")) +
+          geom_line(aes(x=date,y=EMA20,colour="EMA20")) +
+          geom_line(aes(x=date,y=EMA30,colour="EMA30"))
+ggplotly(plot2)
+```
